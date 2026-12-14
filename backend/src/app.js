@@ -4,6 +4,7 @@ const cookieParser =  require("cookie-parser");
 const authRouter = require("./routes/auth.routes");
 const accountRouter =  require("./routes/account.routes");
 const transactionRouter = require("./routes/transaction.routes");
+const allowedReq = require("./middlewares/rateLimiter.middleware");
 const cors = require("cors");
 
 const app = express();
@@ -17,7 +18,7 @@ app.use(cors({ origin: [
     process.env.FRONTEND_API
 ], credentials: true }));
 
-app.get("/", (req,res)=>{
+app.get("/", allowedReq, (req,res)=>{
     res.send("Banking service is up and running");
 })
 
